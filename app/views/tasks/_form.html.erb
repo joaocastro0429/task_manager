@@ -1,0 +1,26 @@
+<%= form_with(model: task, local: true) do |form| %>
+  <% if task.errors.any? %>
+    <div class="alert alert-danger">
+      <h4>Erros:</h4>
+      <ul>
+        <% task.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :title, class: "control-label" %>
+    <%= form.text_field :title, class: "form-control", placeholder: "Digite o título da tarefa" %>
+  </div>
+
+  <div class="form-check">
+    <%= form.check_box :completed, class: "form-check-input" %>
+    <%= form.label :completed, 'Concluída?', class: "form-check-label" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.submit task.new_record? ? 'Criar Tarefa' : 'Atualizar Tarefa', class: "btn btn-primary btn-block" %>
+  </div>
+<% end %>
